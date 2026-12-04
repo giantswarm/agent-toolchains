@@ -2,7 +2,7 @@
 # each: `good` keeps the toolchain contract, every other target breaks it in
 # one way. Each is jq from Alpine's packages, installed under its prefix with
 # a bin/ wrapper (install-jq.sh).
-ARG ALPINE=docker.io/library/alpine:3.25.0@sha256:c0842bd71f735671dfed8716632d34c9774e108e836aaae37b7109f30ad238e1
+ARG ALPINE=docker.io/library/alpine:3.25.0@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc
 
 FROM ${ALPINE} AS build
 COPY install-jq.sh /
