@@ -9,7 +9,7 @@
 # is cross-compiled, make is Alpine's, every other tool is a pinned release
 # binary (downloads).
 ARG GOLANG=gsoci.azurecr.io/giantswarm/golang:1.27.4-alpine3.24@sha256:0a5f7fe796599ff487605987432e7619ae45beeb2fba4c2ce0b907879932aebf
-ARG ALPINE=gsoci.azurecr.io/giantswarm/alpine:3.24.4@sha256:e2944c2947c8cabdd6b23a2ebcf8094a9f3d53ca9e0340edd065237ab74c18c0
+ARG ALPINE=gsoci.azurecr.io/giantswarm/alpine:3.25.0@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc
 
 FROM ${GOLANG} AS goroot
 

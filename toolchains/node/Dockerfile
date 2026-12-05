@@ -3,7 +3,7 @@
 # packages (toolchains/lib/apk-prefix.sh). Alpine packages no corepack: it is
 # the pinned npm package of downloads. The Playwright CLI is the pinned npm
 # package of packages/package-lock.json.
-ARG ALPINE=gsoci.azurecr.io/giantswarm/alpine:3.24.4@sha256:e2944c2947c8cabdd6b23a2ebcf8094a9f3d53ca9e0340edd065237ab74c18c0
+ARG ALPINE=gsoci.azurecr.io/giantswarm/alpine:3.25.0@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc
 
 FROM --platform=$BUILDPLATFORM ${ALPINE} AS build
 ARG TARGETARCH
