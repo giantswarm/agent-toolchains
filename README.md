@@ -75,6 +75,22 @@ Egress makes a host reachable, never authenticated. `go`'s nancy needs a Sonatyp
 
 A toolchain whose directory holds an `egress` file (`go/egress`: one origin per line, `#` comments) keeps those origins: `scripts/check-toolchains.sh` fails when its image's egress label lacks one.
 
+### Adding an egress origin
+
+The label alone grants nothing. The kagent controller of each installation admits only the origins in its own allowlist, `sessionToolImageEgressOrigins`, set per installation in giantswarm/giantswarm-configs (`installations/*/apps/agent-platform/configmap-values.yaml.patch`), and refuses to start a Session whose toolchain names any other:
+
+```text
+tool image "go" names egress origin "https://storage.googleapis.com:443", which this controller does not allow for session tool images
+```
+
+A Session that names a toolchain without a version gets its newest release, so a release that adds an origin breaks every such Session on every installation whose allowlist lacks it. Nothing in this repository checks the allowlists. Add an origin in this order:
+
+1. Add it to `sessionToolImageEgressOrigins` of every installation in giantswarm/giantswarm-configs.
+2. Wait until the change has rolled out, with the kagent controller restarted.
+3. Merge the toolchain change here. The merge releases it, and the new version becomes the default at once.
+
+Removing an origin needs no order: the allowlist may keep origins no toolchain names.
+
 ## The toolchain contract check
 
 `scripts/toolchain-contract.sh <image>` asserts against the built image that:
