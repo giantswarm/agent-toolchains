@@ -2,8 +2,9 @@
 set -euo pipefail
 
 # Build each toolchain under toolchains/ for this machine's platform and run
-# the toolchain contract check against it. The image is built locally and
-# never pushed: CircleCI publishes (.circleci/custom.yml).
+# the toolchain contract check against it, and require the origins its
+# <name>/egress file lists, if any, in its egress label. The image is built
+# locally and never pushed: CircleCI publishes (.circleci/custom.yml).
 #
 # Usage: scripts/check-toolchains.sh [<name>...]   (default: every toolchain)
 
@@ -34,6 +35,15 @@ for name in "${names[@]}"; do
     failed=1
   elif ! "${root}/scripts/toolchain-contract.sh" "$image" "${root}/harnesses"; then
     failed=1
+  fi
+  if [[ -f "${dir}/egress" ]]; then
+    egress=",$(docker image inspect -f '{{index .Config.Labels "io.giantswarm.toolchain.egress"}}' "$image" | tr -d ' '),"
+    while read -r origin; do
+      if [[ "$egress" != *",${origin},"* ]]; then
+        echo "FAIL  toolchains/${name}: io.giantswarm.toolchain.egress lacks ${origin}, which toolchains/${name}/egress requires"
+        failed=1
+      fi
+    done < <(sed -e 's/#.*//' -e 's/[[:space:]]//g' -e '/^$/d' "${dir}/egress")
   fi
   echo "::endgroup::"
 done

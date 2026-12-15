@@ -1,0 +1,8 @@
+# Origins io.giantswarm.toolchain.egress must list (scripts/check-toolchains.sh).
+# The module proxy and the checksum database.
+https://proxy.golang.org
+https://sum.golang.org
+# proxy.golang.org redirects module downloads here.
+https://storage.googleapis.com
+# nancy's vulnerability API.
+https://api.guide.sonatype.com
