@@ -66,8 +66,14 @@ The labels declare the toolchain:
 |---|---|
 | `io.giantswarm.toolchain.name` | The toolchain's name, its directory's name: the mount directory is `/opt/kagent/tools/<name>` |
 | `io.giantswarm.toolchain.harnesses` | The Harnesses it serves, comma-separated names from `harnesses` |
-| `io.giantswarm.toolchain.egress` | Optional: the origins its tools reach, comma-separated `https://host[:port]` (`go`: the module proxy, the Cloud Storage host it serves module downloads from, the checksum database and nancy's vulnerability API). A Session that mounts the toolchain reaches them beside its agent's own; one without it does not |
+| `io.giantswarm.toolchain.egress` | Optional: the origins its tools reach, comma-separated `https://host[:port]` (`go`: the module proxy, the Cloud Storage host it redirects module downloads to, the checksum database and nancy's vulnerability API). A Session that mounts the toolchain reaches them beside its agent's own; one without it does not |
 | `io.giantswarm.toolchain.tool.<tool>` | One per tool: its version command, run by `/bin/sh -c` |
+
+An egress origin is granted to every process in the Session, for every path and method, not just to the tool that needs it. `go`'s `https://storage.googleapis.com` therefore reaches every Cloud Storage bucket, not only the one `proxy.golang.org` serves module downloads from: the label has no way to name a bucket or a path. Bucket permissions still apply.
+
+Egress makes a host reachable, never authenticated. `go`'s nancy needs a Sonatype Guide token (`GUIDE_TOKEN` or `--guide-token`, see [nancy's authentication](https://github.com/sonatype-nexus-community/nancy#authentication)) to scan; a Session without one cannot run it, even with `https://api.guide.sonatype.com` reachable.
+
+A toolchain whose directory holds an `egress` file (`go/egress`: one origin per line, `#` comments) keeps those origins: `scripts/check-toolchains.sh` fails when its image's egress label lacks one.
 
 ## The toolchain contract check
 
