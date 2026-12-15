@@ -36,3 +36,12 @@ below. Where they differ from this block, they take precedence.
 <!-- END devctl-managed -->
 
 ## This repository
+
+- Before you add an origin to a toolchain's `io.giantswarm.toolchain.egress`
+  label (or its `egress` file), check that every installation's
+  `sessionToolImageEgressOrigins` in giantswarm/giantswarm-configs already
+  admits it and has rolled out. Otherwise the release stops every Session that
+  mounts the toolchain without a version from starting. If it does not, open
+  the giantswarm-configs change first, link it from the pull request here, and
+  do not merge here until it is live. See "Adding an egress origin" in
+  README.md.
