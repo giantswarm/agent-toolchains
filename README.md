@@ -66,7 +66,7 @@ The labels declare the toolchain:
 |---|---|
 | `io.giantswarm.toolchain.name` | The toolchain's name, its directory's name: the mount directory is `/opt/kagent/tools/<name>` |
 | `io.giantswarm.toolchain.harnesses` | The Harnesses it serves, comma-separated names from `harnesses` |
-| `io.giantswarm.toolchain.egress` | Optional: the origins its tools reach, comma-separated `https://host[:port]` (`go`: the module proxy and checksum database). A Session that mounts the toolchain reaches them beside its agent's own; one without it does not |
+| `io.giantswarm.toolchain.egress` | Optional: the origins its tools reach, comma-separated `https://host[:port]` (`go`: the module proxy, the Cloud Storage host it serves module downloads from, the checksum database and nancy's vulnerability API). A Session that mounts the toolchain reaches them beside its agent's own; one without it does not |
 | `io.giantswarm.toolchain.tool.<tool>` | One per tool: its version command, run by `/bin/sh -c` |
 
 ## The toolchain contract check

@@ -46,7 +46,7 @@ FROM scratch
 COPY --from=build /opt/kagent/tools/go/ /
 LABEL io.giantswarm.toolchain.name="go" \
       io.giantswarm.toolchain.harnesses="kagent,claude,codex,byo" \
-      io.giantswarm.toolchain.egress="https://proxy.golang.org,https://sum.golang.org" \
+      io.giantswarm.toolchain.egress="https://proxy.golang.org,https://sum.golang.org,https://storage.googleapis.com,https://api.guide.sonatype.com" \
       io.giantswarm.toolchain.tool.go="go version && go env GOROOT" \
       io.giantswarm.toolchain.tool.make="make --version" \
       io.giantswarm.toolchain.tool.gofmt="echo 'package p' | gofmt" \
