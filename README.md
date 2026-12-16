@@ -27,6 +27,7 @@ A **toolchain** is a named set of tools (`go`, `node`) published as its own OCI 
 | `net` | curl, dig, host, nslookup, openssl, nc (OpenBSD's), grpcurl, websocat: call HTTP, gRPC and WebSocket services and find out where a connection fails (DNS, TCP or TLS). Every Harness image's busybox `nslookup` and `nc`, and the claude Harness's `curl`, come first on PATH: the toolchain's are at `/opt/kagent/tools/net/bin/`. Its Alpine-built tools read the Harness image's CA bundle at Alpine's paths (`/etc/ssl`), as every Harness image in `harnesses` has it. No tcpdump: it needs raw sockets |
 | `github` | `gh` |
 | `gitlab` | `glab` |
+| `circleci` | curl, and the egress to `https://circleci.com`: read CircleCI pipelines, jobs and step output through the API, whose v1.1 and v2 endpoints serve a public project without a token. No CircleCI CLI: it requires a token for every call, public projects included |
 
 `github` and `gitlab` are separate, so a Session picks GitHub, GitLab or both. Each declares the Harness runtime kinds `kagent`, `claude`, `codex` and `byo`. OMP runs on the `byo` runtime and is its contract-check image.
 

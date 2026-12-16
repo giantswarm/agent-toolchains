@@ -1,0 +1,3 @@
+# Origins io.giantswarm.toolchain.egress must list (scripts/check-toolchains.sh).
+# CircleCI's API.
+https://circleci.com
