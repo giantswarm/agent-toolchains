@@ -1,5 +1,6 @@
-# The github toolchain: GitHub's CLI `gh`, a pinned release binary
-# (downloads). Apart from `gitlab`, so a Session picks GitHub, GitLab or both.
+# The github toolchain: GitHub's CLI `gh` and CircleCI's CLI `circleci`,
+# pinned release binaries (downloads). Apart from `gitlab`, so a Session picks
+# GitHub, GitLab or both.
 ARG ALPINE=gsoci.azurecr.io/giantswarm/alpine:3.25.0@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc
 
 FROM --platform=$BUILDPLATFORM ${ALPINE} AS build
@@ -17,4 +18,6 @@ FROM scratch
 COPY --from=build /opt/kagent/tools/github/ /
 LABEL io.giantswarm.toolchain.name="github" \
       io.giantswarm.toolchain.harnesses="kagent,claude,codex,byo" \
-      io.giantswarm.toolchain.tool.gh="/opt/kagent/tools/github/bin/gh --version"
+      io.giantswarm.toolchain.egress="https://circleci.com" \
+      io.giantswarm.toolchain.tool.gh="/opt/kagent/tools/github/bin/gh --version" \
+      io.giantswarm.toolchain.tool.circleci="/opt/kagent/tools/github/bin/circleci version"
